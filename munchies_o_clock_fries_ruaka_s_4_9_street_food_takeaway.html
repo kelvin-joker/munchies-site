@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Munchies O'clock fries | Ruaka's 4.9★ Crispy Fries & Fried Chicken</title>
+  <meta name="description" content="Ruaka's 4.9★ spot for golden crispy fries, juicy fried chicken & loaded comfort food at Total, Blizz Wines, Ruaka. Dine-in, drive-through & no-contact delivery." />
+
+  <!-- Google Fonts: Outfit (Bold Display) & Plus Jakarta Sans (Clean Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Tailwind Design Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#121110',
+            charcoalLight: '#1E1C1A',
+            warmwhite: '#FAF8F5',
+            crispy: '#F59E0B',
+            crispyDark: '#D97706',
+            masala: '#E63946',
+            masalaDark: '#C82333',
+          },
+          fontFamily: {
+            display: ['Outfit', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            glow: '0 10px 30px -5px rgba(245, 158, 11, 0.35)',
+            masalaGlow: '0 10px 30px -5px rgba(230, 57, 70, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-warmwhite text-charcoal font-sans antialiased selection:bg-crispy selection:text-charcoal overflow-x-hidden">
+
+  <!-- ==================== 1. STICKY HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-charcoal/95 backdrop-blur-md border-b border-white/10 text-warmwhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-crispy to-masala flex items-center justify-center shadow-glow group-hover:scale-105 transition-transform duration-200">
+            <!-- Fries + Clock SVG Mark -->
+            <svg class="w-6 h-6 text-charcoal" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7 3a1 1 0 0 1 1 1v5h1.5V2.5a1 1 0 1 1 2 0V9H13V3.5a1 1 0 1 1 2 0V9h1.5V5a1 1 0 1 1 2 0v5.5a1 1 0 0 1-.18.57l-1.5 9.1A2 2 0 0 1 14.85 22h-5.7a2 2 0 0 1-1.97-1.83l-1.5-9.1A1 1 0 0 1 5.5 10.5V4a1 1 0 0 1 1.5-.87V4c0-.55.45-1 1-1z" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-warmwhite block">
+              Munchies <span class="text-crispy">O'clock</span>
+            </span>
+            <span class="text-[11px] font-medium text-neutral-400 tracking-wide uppercase hidden sm:block">
+              Ruaka · Fries &amp; Chicken
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-neutral-300" aria-label="Main navigation">
+          <a href="#specials" class="hover:text-crispy transition-colors">Specials</a>
+          <a href="#menu" class="hover:text-crispy transition-colors">Menu</a>
+          <a href="#reviews" class="hover:text-crispy transition-colors">Reviews</a>
+          <a href="#location" class="hover:text-crispy transition-colors">Location</a>
+        </nav>
+
+        <!-- Right Controls: Open Pill + Cart Button + Mobile Menu Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Pulsing Open Status Pill -->
+          <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+            </span>
+            <span>Open · Closes 10 PM</span>
+          </div>
+
+          <!-- Cart Trigger Button -->
+          <button
+            id="open-cart-btn"
+            type="button"
+            class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-crispy hover:bg-crispyDark text-charcoal font-bold text-sm transition-all duration-200 shadow-glow active:scale-95"
+            aria-label="Open shopping cart"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span class="hidden sm:inline">Order</span>
+            <span
+              id="header-cart-badge"
+              class="inline-flex items-center justify-center min-w-[1.35rem] h-5 px-1.5 rounded-full bg-charcoal text-crispy text-xs font-extrabold"
+            >0</span>
+          </button>
+
+          <!-- Mobile Menu Hamburger -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            class="md:hidden p-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-warmwhite transition-colors"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-white/10 space-y-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold mb-2">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          </span>
+          <span>Open Daily · Closes 10:00 PM</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="#specials" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-sm font-semibold text-warmwhite">Specials</a>
+          <a href="#menu" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-sm font-semibold text-warmwhite">Menu</a>
+          <a href="#reviews" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-sm font-semibold text-warmwhite">Reviews (4.9★)</a>
+          <a href="#location" class="mobile-nav-link px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-sm font-semibold text-warmwhite">Visit Ruaka</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="top" class="relative bg-charcoal text-warmwhite overflow-hidden">
+    <!-- Subtle Ambient Glow Blobs -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-crispy/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-96 h-96 rounded-full bg-masala/15 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-24 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <!-- 4.9 Star Google Rating Pill -->
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
+            <span class="flex items-center gap-1 text-crispy font-extrabold text-sm">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              4.9 ★
+            </span>
+            <span class="text-xs sm:text-sm text-neutral-300 font-medium">73 Google Reviews · Ksh 1–500 per person</span>
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-tight">
+            Golden Crispy Fries &amp;
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-crispy via-amber-300 to-masala">
+              Juicy Fried Chicken
+            </span>
+            in Ruaka.
+          </h1>
+
+          <!-- Tagline -->
+          <p class="text-base sm:text-lg text-neutral-300 max-w-xl leading-relaxed">
+            Ruaka's 4.9★ spot for golden crispy fries, juicy fried chicken &amp; loaded comfort food. Find us at <strong class="text-warmwhite">Total, Blizz Wines, Ruaka</strong> — crispy outside, fluffy inside, every single time.
+          </p>
+
+          <!-- Service Badges -->
+          <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-semibold">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-neutral-200">
+              <span class="text-crispy">✓</span> Dine-in
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-neutral-200">
+              <span class="text-crispy">✓</span> Drive-through
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-neutral-200">
+              <span class="text-crispy">✓</span> No-contact delivery
+            </span>
+          </div>
+
+          <!-- Primary & Secondary CTAs -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a
+              href="#menu"
+              class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-crispy hover:bg-crispyDark text-charcoal font-display font-extrabold text-base transition-all duration-200 shadow-glow active:scale-95"
+            >
+              <span>Explore Menu</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+
+            <a
+              href="https://wa.me/254718495077?text=Hi%20Munchies%20O'clock%20fries!%20I'd%20like%20to%20place%20an%20order."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-white/10 hover:bg-emerald-600 border border-white/15 hover:border-emerald-500 text-warmwhite font-bold text-base transition-all duration-200 active:scale-95"
+            >
+              <svg class="w-5 h-5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2C6.502 2 2 6.501 2 12.03c0 1.77.463 3.497 1.342 5.019L2 22l5.093-1.336a9.98 9.98 0 004.938 1.303h.004c5.528 0 10.03-4.502 10.03-10.03S17.56 2 12.031 2zm5.833 14.236c-.246.691-1.434 1.321-1.99 1.404-.507.076-1.167.108-1.883-.12-.436-.138-.996-.323-1.713-.633-3.012-1.302-4.979-4.337-5.13-4.539-.15-.202-1.224-1.63-1.224-3.11 0-1.48.774-2.208 1.049-2.509.275-.3.6-.376.8-.376.2 0 .4.002.575.01.184.009.431-.07.674.514.25.601.85 2.075.925 2.225.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.316.391-.45.525-.15.15-.306.313-.131.613.175.3.778 1.284 1.67 2.08 1.148 1.024 2.116 1.342 2.416 1.492.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.416z"/>
+              </svg>
+              <span>Order on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Visual + Floating Owner Deal Spotlight Card -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl aspect-[4/3] sm:aspect-[5/4] lg:aspect-[4/5]">
+            <img
+              src="https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=1000&q=80"
+              alt="Golden crispy seasoned fries and fried chicken at Munchies O'clock fries Ruaka"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x1000/1E1C1A/F59E0B?text=Munchies+O%27clock+Fries';"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-transparent"></div>
+
+            <!-- Floating Owner Deal Spotlight Card -->
+            <div class="absolute bottom-4 left-4 right-4 bg-charcoal/90 backdrop-blur-md border border-crispy/40 rounded-2xl p-4 shadow-2xl">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-masala text-warmwhite text-[11px] font-extrabold uppercase tracking-wider mb-1.5">
+                    🔥 From the Owner
+                  </span>
+                  <h2 class="font-display font-extrabold text-warmwhite text-base sm:text-lg leading-snug">
+                    Seasoned Fries + Sausage + Soda Combo
+                  </h2>
+                  <p class="text-xs text-neutral-300 mt-0.5">Crispy seasoned fries, grilled sausage &amp; chilled soda.</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="block font-display font-black text-2xl text-crispy">Ksh 260</span>
+                  <button
+                    type="button"
+                    onclick="quickAddCombo()"
+                    class="mt-1.5 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-crispy hover:bg-crispyDark text-charcoal font-bold text-xs transition-colors active:scale-95"
+                  >
+                    + Add
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. FEATURED DEAL BANNER ==================== -->
+  <section id="specials" class="py-10 sm:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="relative rounded-3xl overflow-hidden bg-gradient-to-r from-masala via-red-600 to-amber-600 text-warmwhite shadow-masalaGlow p-6 sm:p-10">
+      <!-- Subtle decorative pattern -->
+      <div class="pointer-events-none absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/10 blur-2xl"></div>
+
+      <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-charcoal/30 border border-white/20 text-xs font-extrabold uppercase tracking-wider">
+            <span>⚡ Ruaka's Best Value Deal</span>
+          </div>
+          <h2 class="font-display font-black text-2xl sm:text-4xl leading-tight">
+            Seasoned Fries + Sausage + Soda Combo <span class="text-amber-200">@ Ksh 260</span>
+          </h2>
+          <p class="text-sm sm:text-base text-white/90">
+            Our official house special! Perfect for lunch breaks, drive-through pit stops at Total Ruaka, or late-evening munchies before 10 PM.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0 w-full lg:w-auto">
+          <button
+            type="button"
+            onclick="quickAddCombo(true)"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-charcoal hover:bg-neutral-900 text-crispy font-display font-extrabold text-base shadow-xl transition-all duration-200 active:scale-95"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>Add Combo to Order — Ksh 260</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. INTERACTIVE MENU SECTION ==================== -->
+  <section id="menu" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <!-- Section Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-masala font-extrabold text-xs sm:text-sm uppercase tracking-widest">Freshly Fried to Order</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl text-charcoal mt-1">
+          The Munchies Menu
+        </h2>
+        <p class="text-neutral-600 text-sm sm:text-base mt-1.5 max-w-xl">
+          Every item is pocket-friendly (Ksh 70 – Ksh 380) and made hot on demand. Tap to build your order and checkout straight on WhatsApp.
+        </p>
+      </div>
+
+      <!-- Price Range Pill -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-charcoal text-warmwhite text-xs sm:text-sm font-semibold self-start md:self-auto">
+        <span class="text-crispy">★</span>
+        <span>Avg. spend: Ksh 1–500 per person</span>
+      </div>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-3 mb-8 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap" role="tablist" aria-label="Menu categories">
+      <!-- Populated by JavaScript -->
+    </div>
+
+    <!-- Menu Grid -->
+    <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated dynamically by JavaScript -->
+    </div>
+  </section>
+
+  <!-- ==================== 5. REVIEWS & SOCIAL PROOF SECTION ==================== -->
+  <section id="reviews" class="py-16 sm:py-20 bg-charcoal text-warmwhite">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-crispy font-extrabold text-xs sm:text-sm uppercase tracking-widest">Ruaka Loves Us</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl mt-1">
+          Rated 4.9★ on Google
+        </h2>
+        <p class="text-neutral-400 text-sm sm:text-base mt-2">
+          Real words from Ruaka locals &amp; Local Guides who keep coming back for crispy fries, juicy chicken, and food-coma loaded platters.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left: 4.9 Rating Breakdown & Mention Chips -->
+        <div class="lg:col-span-4 bg-charcoalLight border border-white/10 rounded-3xl p-6 sm:p-7 space-y-6">
+          <div class="flex items-center gap-5">
+            <div class="text-center">
+              <div class="font-display font-black text-5xl sm:text-6xl text-crispy leading-none">4.9</div>
+              <div class="flex items-center justify-center gap-0.5 text-crispy mt-2 text-lg" aria-label="4.9 out of 5 stars">
+                ★★★★★
+              </div>
+              <p class="text-xs text-neutral-400 mt-1 font-medium">73 Google reviews</p>
+            </div>
+
+            <!-- 5-to-1 Bar Breakdown -->
+            <div class="flex-1 space-y-1.5 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-3 text-neutral-400 font-semibold">5</span>
+                <div class="flex-1 h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-crispy rounded-full w-[94%]"></div></div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3 text-neutral-400 font-semibold">4</span>
+                <div class="flex-1 h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-crispy rounded-full w-[4%]"></div></div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3 text-neutral-400 font-semibold">3</span>
+                <div class="flex-1 h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-crispy rounded-full w-[1%]"></div></div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3 text-neutral-400 font-semibold">2</span>
+                <div class="flex-1 h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-crispy rounded-full w-[0%]"></div></div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3 text-neutral-400 font-semibold">1</span>
+                <div class="flex-1 h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-crispy rounded-full w-[1%]"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Most Mentioned Dishes Chips (Clickable to jump to menu item!) -->
+          <div class="pt-4 border-t border-white/10">
+            <p class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-3">
+              Most Mentioned in Reviews (Tap to View)
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="focusMenuItem('garlic-fries')" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-crispy hover:text-charcoal border border-white/10 text-xs font-bold transition-colors">
+                garlic fries <span class="opacity-70 ml-1">(6)</span>
+              </button>
+              <button type="button" onclick="focusMenuItem('chips-masala')" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-crispy hover:text-charcoal border border-white/10 text-xs font-bold transition-colors">
+                chips masala <span class="opacity-70 ml-1">(4)</span>
+              </button>
+              <button type="button" onclick="focusMenuItem('corndog')" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-crispy hover:text-charcoal border border-white/10 text-xs font-bold transition-colors">
+                corndog <span class="opacity-70 ml-1">(3)</span>
+              </button>
+              <button type="button" onclick="focusMenuItem('samosas')" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-crispy hover:text-charcoal border border-white/10 text-xs font-bold transition-colors">
+                samosas <span class="opacity-70 ml-1">(2)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Real Google Review Cards -->
+        <div class="lg:col-span-8 grid sm:grid-cols-2 gap-6">
+
+          <!-- Review 1: Caroline Ngugi -->
+          <article class="bg-charcoalLight border border-white/10 rounded-3xl p-6 flex flex-col justify-between gap-5 hover:border-crispy/40 transition-colors">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-full bg-gradient-to-br from-crispy to-amber-600 text-charcoal font-display font-black flex items-center justify-center text-base">
+                    CN
+                  </div>
+                  <div>
+                    <h3 class="font-display font-bold text-warmwhite text-base">Caroline Ngugi</h3>
+                    <p class="text-xs text-neutral-400">Local Guide · 2 reviews</p>
+                  </div>
+                </div>
+                <span class="text-crispy text-sm tracking-tight" aria-label="5 stars">★★★★★</span>
+              </div>
+
+              <p class="text-sm text-neutral-200 leading-relaxed">
+                "Quick, crispy, and oh-so-satisfying! This spot hits every time. The fries are golden perfection—crispy outside, fluffy inside—and the chicken? Juicy, flavorful, and cooked just right."
+              </p>
+            </div>
+
+            <!-- Owner Reply -->
+            <div class="bg-white/5 border-l-2 border-crispy rounded-r-2xl p-3.5 text-xs text-neutral-300 space-y-1">
+              <p class="font-bold text-crispy uppercase tracking-wider text-[10px]">Response from the owner</p>
+              <p class="leading-relaxed">
+                "Thank you for the glowing tribute Miss Ngugi, we will always deliver crispy chicken and golden fries to your door step!"
+              </p>
+            </div>
+          </article>
+
+          <!-- Review 2: Grace Kihonge -->
+          <article class="bg-charcoalLight border border-white/10 rounded-3xl p-6 flex flex-col justify-between gap-5 hover:border-crispy/40 transition-colors">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-full bg-gradient-to-br from-masala to-rose-600 text-warmwhite font-display font-black flex items-center justify-center text-base">
+                    GK
+                  </div>
+                  <div>
+                    <h3 class="font-display font-bold text-warmwhite text-base">Grace Kihonge</h3>
+                    <p class="text-xs text-neutral-400">Verified Diner · 2 months ago</p>
+                  </div>
+                </div>
+                <span class="text-crispy text-sm tracking-tight" aria-label="5 stars">★★★★★</span>
+              </div>
+
+              <p class="text-sm text-neutral-200 leading-relaxed">
+                "Their loaded fries is for sure LOADED! And it always has me going back. So delicious. They have good service too."
+              </p>
+            </div>
+
+            <!-- Owner Reply -->
+            <div class="bg-white/5 border-l-2 border-masala rounded-r-2xl p-3.5 text-xs text-neutral-300 space-y-2">
+              <p class="font-bold text-masala uppercase tracking-wider text-[10px]">Response from the owner</p>
+              <p class="leading-relaxed">
+                "Thank you for your continued patronage Miss Kihonge, our loaded is meant to give you a food coma glad it delivers, try our loaded Chinese rice sometime its a banger!"
+              </p>
+              <button
+                type="button"
+                onclick="focusMenuItem('chinese-rice')"
+                class="inline-flex items-center gap-1 text-crispy hover:underline font-bold text-[11px]"
+              >
+                Try the Loaded Chinese Rice (Ksh 350) →
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. VISIT US, HOURS & POPULAR TIMES ==================== -->
+  <section id="location" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="mb-10">
+      <span class="text-masala font-extrabold text-xs sm:text-sm uppercase tracking-widest">Find Us in Ruaka</span>
+      <h2 class="font-display font-black text-3xl sm:text-4xl text-charcoal mt-1">
+        Visit Us, Hours &amp; Popular Times
+      </h2>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6">
+
+      <!-- Address & Directions Card -->
+      <div class="lg:col-span-4 bg-white border border-neutral-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between gap-6">
+        <div class="space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-crispy/15 text-crispyDark flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-xl text-charcoal">Location &amp; Hours</h3>
+            <p class="text-neutral-700 font-semibold mt-1">Total, Blizz Wines, Ruaka</p>
+            <p class="text-sm text-neutral-500 mt-0.5">Plus Code: <span class="font-mono font-bold text-charcoal">QQX6+R6 Ruaka</span></p>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-warmwhite border border-neutral-200 space-y-1 text-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-charcoal">Open Daily</span>
+              <span class="text-emerald-700 font-bold text-xs px-2 py-0.5 rounded-full bg-emerald-100">Open Now</span>
+            </div>
+            <p class="text-neutral-600 text-xs">Serving hot fries &amp; chicken daily until <strong>10:00 PM</strong>.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5">
+          <button
+            type="button"
+            onclick="copyPlusCode()"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-warmwhite hover:bg-neutral-200 border border-neutral-300 text-charcoal font-bold text-sm transition-colors active:scale-95"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>Copy Plus Code (QQX6+R6)</span>
+          </button>
+
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=QQX6%2BR6+Ruaka"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-charcoal hover:bg-neutral-800 text-warmwhite font-bold text-sm transition-colors active:scale-95"
+          >
+            <span>Open in Google Maps</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact & Delivery Channels Card -->
+      <div class="lg:col-span-4 bg-white border border-neutral-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between gap-6">
+        <div class="space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-masala/10 text-masala flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display font-extrabold text-xl text-charcoal">Order or Call Ahead</h3>
+            <p class="text-neutral-600 text-sm mt-1">
+              Prompt, friendly WhatsApp replies! Order ahead for drive-through pickup or get no-contact delivery around Ruaka.
+            </p>
+          </div>
+
+          <a
+            href="tel:+254718495077"
+            class="flex items-center justify-between p-4 rounded-2xl bg-warmwhite hover:bg-amber-50 border border-neutral-200 transition-colors group"
+          >
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-neutral-500 block">Call Directly</span>
+              <span class="font-display font-black text-xl text-charcoal group-hover:text-masala transition-colors">0718 495077</span>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-charcoal text-crispy text-xs font-bold">Call</span>
+          </a>
+        </div>
+
+        <div class="space-y-2.5">
+          <a
+            href="https://wa.me/254718495077?text=Hello%20Munchies%20O'clock%20fries!"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors active:scale-95"
+          >
+            <span>Chat on WhatsApp</span>
+          </a>
+
+          <a
+            href="https://bolt.eu"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#34D186]/15 hover:bg-[#34D186]/25 border border-[#34D186]/40 text-emerald-900 font-bold text-sm transition-colors active:scale-95"
+          >
+            <span>Order on Bolt Food</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Popular Times Visual Bar Chart Card -->
+      <div class="lg:col-span-4 bg-white border border-neutral-200 rounded-3xl p-6 shadow-sm flex flex-col justify-between gap-5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h3 class="font-display font-extrabold text-xl text-charcoal">Popular Times</h3>
+            <p id="popular-times-caption" class="text-xs text-neutral-500 mt-0.5">Peak rush: Lunch (1 PM) &amp; Evening (7–9 PM)</p>
+          </div>
+          <select
+            id="popular-day-select"
+            aria-label="Select day of week for popular times"
+            class="text-xs font-bold bg-warmwhite border border-neutral-300 rounded-xl px-2.5 py-1.5 text-charcoal focus:outline-none focus:ring-2 focus:ring-crispy"
+          >
+            <option value="Mon">Mondays</option>
+            <option value="Tue">Tuesdays</option>
+            <option value="Wed">Wednesdays</option>
+            <option value="Thu">Thursdays</option>
+            <option value="Fri">Fridays</option>
+            <option value="Sat">Saturdays</option>
+            <option value="Sun">Sundays</option>
+          </select>
+        </div>
+
+        <!-- Bar Chart Container (6 AM to 10 PM) -->
+        <div class="pt-4">
+          <div id="popular-times-bars" class="grid grid-cols-9 items-end gap-2 h-40 px-1 border-b border-neutral-200 pb-2">
+            <!-- Populated by JS -->
+          </div>
+          <div class="grid grid-cols-9 text-center text-[10px] font-bold text-neutral-500 mt-2">
+            <span>6a</span>
+            <span>8a</span>
+            <span>10a</span>
+            <span>12p</span>
+            <span>2p</span>
+            <span>4p</span>
+            <span>6p</span>
+            <span>8p</span>
+            <span>10p</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-neutral-600 bg-warmwhite rounded-2xl px-3.5 py-2.5 border border-neutral-200">
+          <span class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-masala inline-block"></span>
+            <span>Evening Munchies Peak</span>
+          </span>
+          <span class="font-bold text-charcoal">Fast prep</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="bg-charcoal text-neutral-400 border-t border-white/10 pt-14 pb-24 sm:pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+
+        <!-- Brand Column -->
+        <div class="space-y-3">
+          <div class="font-display font-extrabold text-xl text-warmwhite">
+            Munchies <span class="text-crispy">O'clock</span> fries
+          </div>
+          <p class="text-sm leading-relaxed">
+            Ruaka's 4.9★ fried chicken &amp; gourmet fries takeaway. Crispy outside, fluffy inside — served hot every day.
+          </p>
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold text-crispy">
+            <span>★★★★★</span>
+            <span class="text-neutral-300">4.9 (73 Google Reviews)</span>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-display font-bold text-warmwhite text-sm uppercase tracking-wider mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#specials" class="hover:text-crispy transition-colors">Ksh 260 Owner Combo</a></li>
+            <li><a href="#menu" class="hover:text-crispy transition-colors">Full Menu</a></li>
+            <li><a href="#reviews" class="hover:text-crispy transition-colors">Customer Reviews</a></li>
+            <li><a href="#location" class="hover:text-crispy transition-colors">Location &amp; Popular Times</a></li>
+          </ul>
+        </div>
+
+        <!-- Visit Ruaka -->
+        <div>
+          <h4 class="font-display font-bold text-warmwhite text-sm uppercase tracking-wider mb-3">Visit Us</h4>
+          <ul class="space-y-2 text-sm">
+            <li class="text-neutral-200 font-medium">Total, Blizz Wines, Ruaka</li>
+            <li>Plus Code: <span class="font-mono text-neutral-300">QQX6+R6 Ruaka</span></li>
+            <li>Open Daily · Closes 10:00 PM</li>
+            <li>Dine-in · Drive-through · Delivery</li>
+          </ul>
+        </div>
+
+        <!-- Order Channels -->
+        <div>
+          <h4 class="font-display font-bold text-warmwhite text-sm uppercase tracking-wider mb-3">Order Now</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="tel:+254718495077" class="hover:text-crispy transition-colors">Call: 0718 495077</a></li>
+            <li><a href="https://wa.me/254718495077" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">WhatsApp Order</a></li>
+            <li><a href="https://bolt.eu" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">Bolt Food Delivery</a></li>
+            <li><a href="https://www.google.com/maps/search/?api=1&query=QQX6%2BR6+Ruaka" target="_blank" rel="noopener noreferrer" class="hover:text-crispy transition-colors">Google Maps Directions</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
+        <p>© 2026 Munchies O'clock fries · Ruaka, Kenya. All rights reserved.</p>
+        <p>Price range: Ksh 1–500 per person</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE FLOATING CART BAR ==================== -->
+  <div id="mobile-cart-bar" class="hidden fixed bottom-3 left-3 right-3 z-30 sm:hidden">
+    <button
+      type="button"
+      onclick="openCartDrawer()"
+      class="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-charcoal text-warmwhite shadow-2xl border border-crispy/50 active:scale-[0.98] transition-transform"
+    >
+      <div class="flex items-center gap-3">
+        <span id="mobile-bar-count" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-crispy text-charcoal font-extrabold text-xs">0</span>
+        <span class="font-display font-bold text-sm">View Your Order</span>
+      </div>
+      <span id="mobile-bar-total" class="font-display font-black text-crispy text-base">Ksh 0</span>
+    </button>
+  </div>
+
+  <!-- ==================== 8. SLIDE-OVER CART & WHATSAPP CHECKOUT DRAWER ==================== -->
+  <div id="cart-overlay" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <!-- Backdrop -->
+    <div id="cart-backdrop" class="absolute inset-0 bg-charcoal/70 backdrop-blur-sm transition-opacity"></div>
+
+    <!-- Drawer Panel -->
+    <aside
+      id="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Your Order Cart"
+      class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-warmwhite text-charcoal shadow-2xl flex flex-col translate-x-full transition-transform duration-300"
+    >
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between px-5 py-4 bg-charcoal text-warmwhite border-b border-white/10">
+        <div>
+          <h2 class="font-display font-extrabold text-lg">Your Munchies Order</h2>
+          <p class="text-xs text-neutral-400">Total, Blizz Wines, Ruaka · Closes 10 PM</p>
+        </div>
+        <button
+          id="close-cart-btn"
+          type="button"
+          class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-warmwhite transition-colors"
+          aria-label="Close cart"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Drawer Scrollable Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-6">
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="space-y-3">
+          <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Fulfillment Mode Selector -->
+        <div id="cart-checkout-options" class="space-y-4 pt-4 border-t border-neutral-200 hidden">
+          <div>
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-neutral-500 mb-2">
+              How would you like your order?
+            </label>
+            <div id="fulfillment-tabs" class="grid grid-cols-3 gap-2">
+              <button type="button" data-mode="No-Contact Delivery" class="fulfillment-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition-all">
+                🛵 Delivery
+              </button>
+              <button type="button" data-mode="Drive-Through" class="fulfillment-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition-all">
+                🚗 Drive-Thru
+              </button>
+              <button type="button" data-mode="Dine-In" class="fulfillment-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition-all">
+                🍽️ Dine-In
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional Customer Name & Ruaka Note -->
+          <div class="space-y-3">
+            <div>
+              <label for="customer-name" class="block text-xs font-bold text-neutral-700 mb-1">
+                Your Name (optional)
+              </label>
+              <input
+                id="customer-name"
+                type="text"
+                placeholder="e.g. Brian / Grace"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-crispy"
+              />
+            </div>
+
+            <div>
+              <label id="customer-note-label" for="customer-note" class="block text-xs font-bold text-neutral-700 mb-1">
+                Ruaka Drop-off Location / Order Note (optional)
+              </label>
+              <textarea
+                id="customer-note"
+                rows="2"
+                placeholder="e.g. Joyland Apartments, Gate B — extra garlic sauce!"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-neutral-300 text-sm focus:outline-none focus:ring-2 focus:ring-crispy resize-none"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer: Subtotal & Checkout Buttons -->
+      <div class="p-5 bg-white border-t border-neutral-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-semibold text-neutral-600">Subtotal</span>
+          <span id="cart-subtotal" class="font-display font-black text-2xl text-charcoal">Ksh 0</span>
+        </div>
+
+        <button
+          id="whatsapp-checkout-btn"
+          type="button"
+          onclick="checkoutViaWhatsApp()"
+          disabled
+          class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-neutral-300 disabled:text-neutral-500 disabled:cursor-not-allowed text-white font-display font-extrabold text-base shadow-lg transition-all active:scale-95"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 2C6.502 2 2 6.501 2 12.03c0 1.77.463 3.497 1.342 5.019L2 22l5.093-1.336a9.98 9.98 0 004.938 1.303h.004c5.528 0 10.03-4.502 10.03-10.03S17.56 2 12.031 2zm5.833 14.236c-.246.691-1.434 1.321-1.99 1.404-.507.076-1.167.108-1.883-.12-.436-.138-.996-.323-1.713-.633-3.012-1.302-4.979-4.337-5.13-4.539-.15-.202-1.224-1.63-1.224-3.11 0-1.48.774-2.208 1.049-2.509.275-.3.6-.376.8-.376.2 0 .4.002.575.01.184.009.431-.07.674.514.25.601.85 2.075.925 2.225.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.316.391-.45.525-.15.15-.306.313-.131.613.175.3.778 1.284 1.67 2.08 1.148 1.024 2.116 1.342 2.416 1.492.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.416z"/>
+          </svg>
+          <span>Send Order via WhatsApp</span>
+        </button>
+
+        <a
+          href="https://bolt.eu"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-warmwhite hover:bg-neutral-200 border border-neutral-300 text-charcoal font-bold text-xs transition-colors"
+        >
+          <span>Or order via Bolt Food</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div
+    id="toast-container"
+    class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-[90%] max-w-sm"
+    aria-live="polite"
+  ></div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    /**
+     * Complete Menu Dataset for Munchies O'clock fries (Ruaka)
+     * Accurate real items & Ruaka pricing within Ksh 1–500.
+     */
+    const MENU_ITEMS = [
+      {
+        id: 'owner-combo',
+        name: 'Seasoned Fries + Sausage + Soda Combo',
+        category: 'Combos',
+        price: 260,
+        badge: "Owner's Special",
+        badgeColor: 'bg-masala text-warmwhite',
+        description: 'Our signature house deal: golden seasoned fries, juicy grilled sausage & an ice-cold soda.',
+        image: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'loaded-fries',
+        name: 'Loaded Fries',
+        category: 'Signature Fries',
+        price: 380,
+        badge: 'Crowd Favorite',
+        badgeColor: 'bg-crispy text-charcoal',
+        description: 'Truly LOADED — stacked high with toppings & sauces, meant to give you a food coma.',
+        image: 'https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'chips-masala',
+        name: 'Chips Masala / Masala Fries',
+        category: 'Signature Fries',
+        price: 200,
+        badge: 'Popular',
+        badgeColor: 'bg-masala text-warmwhite',
+        description: 'Crispy fries tossed in our rich, fiery, aromatic house masala sauce & fresh coriander.',
+        image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'garlic-fries',
+        name: 'Garlic Fries',
+        category: 'Signature Fries',
+        price: 220,
+        badge: 'Most Reviewed',
+        badgeColor: 'bg-crispy text-charcoal',
+        description: 'Ruaka’s most-talked-about fries — tossed in savory roasted garlic butter & herbs.',
+        image: 'https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'seasoned-fries',
+        name: 'Seasoned Fries',
+        category: 'Signature Fries',
+        price: 150,
+        badge: 'Popular',
+        badgeColor: 'bg-charcoal text-crispy',
+        description: 'Golden perfection — crispy on the outside, fluffy inside, dusted with our secret spice blend.',
+        image: 'https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'fried-chicken',
+        name: 'Crispy Fried Chicken',
+        category: 'Chicken & Mains',
+        price: 250,
+        badge: 'House Classic',
+        badgeColor: 'bg-crispy text-charcoal',
+        description: 'Golden crispy outside, juicy & flavorful inside — cooked just right every single time.',
+        image: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'chinese-rice',
+        name: 'Loaded Chinese Rice',
+        category: 'Chicken & Mains',
+        price: 350,
+        badge: "Owner's Pick",
+        badgeColor: 'bg-masala text-warmwhite',
+        description: 'A certified banger! Flavor-packed savory fried rice loaded with tender bites & sauces.',
+        image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'corndog',
+        name: 'Classic Corndog',
+        category: 'Snacks & Drinks',
+        price: 150,
+        badge: 'Fan Favorite',
+        badgeColor: 'bg-charcoal text-crispy',
+        description: 'Crunchy golden cornmeal batter coating a hot savory sausage on a stick.',
+        image: 'https://images.unsplash.com/photo-1627054248949-21f77275a15f?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'samosas',
+        name: 'Crispy Samosas (2 pcs)',
+        category: 'Snacks & Drinks',
+        price: 120,
+        badge: null,
+        badgeColor: '',
+        description: 'Two piping-hot, flaky pastry triangles packed with spiced savory filling.',
+        image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'sausage',
+        name: 'Grilled Sausage',
+        category: 'Snacks & Drinks',
+        price: 80,
+        badge: null,
+        badgeColor: '',
+        description: 'Smoky, juicy Kenyan-style grilled sausage — the ultimate fries companion.',
+        image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'soda',
+        name: 'Chilled Soda',
+        category: 'Snacks & Drinks',
+        price: 70,
+        badge: null,
+        badgeColor: '',
+        description: 'Ice-cold 300ml soda to wash down your crispy fries and spicy masala.',
+        image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    const CATEGORIES = ['All', 'Combos', 'Signature Fries', 'Chicken & Mains', 'Snacks & Drinks'];
+
+    // Popular Times dataset (percentages for 6a, 8a, 10a, 12p, 2p, 4p, 6p, 8p, 10p)
+    const POPULAR_TIMES = {
+      Mon: [12, 18, 30, 62, 50, 42, 78, 92, 55],
+      Tue: [10, 15, 28, 60, 48, 40, 75, 88, 52],
+      Wed: [12, 20, 34, 66, 54, 46, 82, 94, 58],
+      Thu: [15, 22, 36, 70, 58, 50, 85, 96, 62],
+      Fri: [15, 25, 40, 78, 68, 60, 95, 100, 75],
+      Sat: [18, 30, 48, 82, 76, 68, 94, 98, 72],
+      Sun: [14, 24, 42, 74, 70, 62, 88, 90, 60]
+    };
+
+    // ==================== APPLICATION STATE ====================
+    let activeCategory = 'All';
+    let fulfillmentMode = 'No-Contact Delivery';
+    let cart = {}; // { [itemId]: quantity }
+
+    // ==================== HELPER: CURRENCY & TOAST ====================
+    function formatKsh(amount) {
+      return `Ksh ${amount.toLocaleString('en-KE')}`;
+    }
+
+    /**
+     * Displays a sleek non-blocking toast notification (never uses alert()).
+     */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      const bgClass = type === 'success'
+        ? 'bg-charcoal text-warmwhite border-crispy/60'
+        : 'bg-masala text-warmwhite border-white/20';
+
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-2xl text-sm font-semibold transition-all duration-300 opacity-0 translate-y-3 ${bgClass}`;
+      toast.innerHTML = `
+        <span class="text-crispy text-base">${type === 'success' ? '✓' : '!'}</span>
+        <span>${message}</span>
+      `;
+
+      container.appendChild(toast);
+
+      // Animate in
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-3');
+      });
+
+      // Auto dismiss
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
+    }
+
+    // ==================== MENU RENDERING & FILTERING ====================
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      if (!container) return;
+
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = cat === activeCategory;
+        const classes = isActive
+          ? 'bg-charcoal text-crispy border-charcoal shadow-md'
+          : 'bg-white text-neutral-700 border-neutral-200 hover:border-crispy hover:text-charcoal';
+
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="setCategory('${cat}')"
+            class="shrink-0 px-4 sm:px-5 py-2.5 rounded-2xl border text-xs sm:text-sm font-bold transition-all duration-200 active:scale-95 ${classes}"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(category) {
+      activeCategory = category;
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      if (!grid) return;
+
+      const filtered = activeCategory === 'All'
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter((item) => item.category === activeCategory);
+
+      grid.innerHTML = filtered.map((item) => {
+        const qty = cart[item.id] || 0;
+        const fallbackUrl = `https://placehold.co/800x600/1E1C1A/F59E0B?text=${encodeURIComponent(item.name)}`;
+
+        return `
+          <article id="card-${item.id}" class="group bg-white rounded-3xl border border-neutral-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-crispy/60 transition-all duration-300 flex flex-col">
+            <!-- Food Photo -->
+            <div class="relative aspect-[16/10] overflow-hidden bg-charcoalLight">
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${fallbackUrl}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              ${item.badge ? `
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-md ${item.badgeColor}">
+                  ${item.badge}
+                </span>
+              ` : ''}
+              <span class="absolute bottom-3 right-3 px-3 py-1 rounded-xl bg-charcoal/90 backdrop-blur-sm text-crispy font-display font-black text-base shadow-md">
+                ${formatKsh(item.price)}
+              </span>
+            </div>
+
+            <!-- Card Content -->
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 mb-1">${item.category}</div>
+                <h3 class="font-display font-extrabold text-lg text-charcoal leading-snug">${item.name}</h3>
+                <p class="text-sm text-neutral-600 mt-1.5 leading-relaxed">${item.description}</p>
+              </div>
+
+              <!-- Add Button OR +/- Quantity Stepper -->
+              <div>
+                ${qty === 0 ? `
+                  <button
+                    type="button"
+                    onclick="updateItemQty('${item.id}', 1)"
+                    class="w-full py-3 px-4 rounded-2xl bg-charcoal hover:bg-crispy text-warmwhite hover:text-charcoal font-display font-extrabold text-sm transition-colors duration-200 flex items-center justify-center gap-2 active:scale-95"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                    <span>Add to Order</span>
+                  </button>
+                ` : `
+                  <div class="flex items-center justify-between p-1.5 rounded-2xl bg-amber-50 border-2 border-crispy">
+                    <button
+                      type="button"
+                      onclick="updateItemQty('${item.id}', -1)"
+                      aria-label="Decrease quantity of ${item.name}"
+                      class="w-10 h-10 rounded-xl bg-white hover:bg-charcoal hover:text-warmwhite text-charcoal font-black text-lg flex items-center justify-center shadow-sm transition-colors active:scale-95"
+                    >−</button>
+                    <span class="font-display font-black text-base text-charcoal px-3">
+                      ${qty} in order
+                    </span>
+                    <button
+                      type="button"
+                      onclick="updateItemQty('${item.id}', 1)"
+                      aria-label="Increase quantity of ${item.name}"
+                      class="w-10 h-10 rounded-xl bg-crispy hover:bg-crispyDark text-charcoal font-black text-lg flex items-center justify-center shadow-sm transition-colors active:scale-95"
+                    >+</button>
+                  </div>
+                `}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Scrolls to a specific menu item (used by review mention chips & owner reply CTA).
+     */
+    function focusMenuItem(itemId) {
+      activeCategory = 'All';
+      renderCategoryTabs();
+      renderMenu();
+
+      const card = document.getElementById(`card-${itemId}`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('ring-4', 'ring-crispy');
+        setTimeout(() => card.classList.remove('ring-4', 'ring-crispy'), 1800);
+      }
+    }
+
+    // ==================== CART MANAGEMENT ====================
+    function updateItemQty(itemId, delta) {
+      const item = MENU_ITEMS.find((i) => i.id === itemId);
+      if (!item) return;
+
+      const currentQty = cart[itemId] || 0;
+      const nextQty = currentQty + delta;
+
+      if (nextQty <= 0) {
+        delete cart[itemId];
+        showToast(`Removed ${item.name}`, 'info');
+      } else {
+        cart[itemId] = nextQty;
+        if (delta > 0 && currentQty === 0) {
+          showToast(`Added ${item.name} to order!`);
+        }
+      }
+
+      renderMenu();
+      renderCart();
+    }
+
+    function removeItemFromCart(itemId) {
+      const item = MENU_ITEMS.find((i) => i.id === itemId);
+      delete cart[itemId];
+      if (item) showToast(`Removed ${item.name}`, 'info');
+      renderMenu();
+      renderCart();
+    }
+
+    function quickAddCombo(openDrawer = false) {
+      updateItemQty('owner-combo', 1);
+      if (openDrawer) {
+        openCartDrawer();
+      }
+    }
+
+    function getCartSummary() {
+      const entries = Object.entries(cart)
+        .map(([id, qty]) => {
+          const item = MENU_ITEMS.find((m) => m.id === id);
+          return item ? { ...item, qty } : null;
+        })
+        .filter(Boolean);
+
+      const totalItems = entries.reduce((sum, entry) => sum + entry.qty, 0);
+      const subtotal = entries.reduce((sum, entry) => sum + entry.price * entry.qty, 0);
+
+      return { entries, totalItems, subtotal };
+    }
+
+    function renderCart() {
+      const { entries, totalItems, subtotal } = getCartSummary();
+
+      // Update header badge
+      const headerBadge = document.getElementById('header-cart-badge');
+      if (headerBadge) headerBadge.textContent = totalItems;
+
+      // Update mobile floating cart bar
+      const mobileBar = document.getElementById('mobile-cart-bar');
+      const mobileCount = document.getElementById('mobile-bar-count');
+      const mobileTotal = document.getElementById('mobile-bar-total');
+      if (mobileBar && mobileCount && mobileTotal) {
+        if (totalItems > 0) {
+          mobileBar.classList.remove('hidden');
+          mobileCount.textContent = totalItems;
+          mobileTotal.textContent = formatKsh(subtotal);
+        } else {
+          mobileBar.classList.add('hidden');
+        }
+      }
+
+      // Update drawer subtotal & WhatsApp button
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const whatsappBtn = document.getElementById('whatsapp-checkout-btn');
+      const checkoutOptions = document.getElementById('cart-checkout-options');
+      const itemsContainer = document.getElementById('cart-items-container');
+
+      if (subtotalEl) subtotalEl.textContent = formatKsh(subtotal);
+      if (whatsappBtn) whatsappBtn.disabled = totalItems === 0;
+
+      if (!itemsContainer) return;
+
+      if (entries.length === 0) {
+        if (checkoutOptions) checkoutOptions.classList.add('hidden');
+        itemsContainer.innerHTML = `
+          <div class="text-center py-12 px-4 space-y-3">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-neutral-200/70 flex items-center justify-center text-3xl">🍟</div>
+            <h3 class="font-display font-extrabold text-lg text-charcoal">Your order is empty</h3>
+            <p class="text-sm text-neutral-500 max-w-xs mx-auto">
+              Start with our Ksh 260 Seasoned Fries Combo or grab some Loaded Fries!
+            </p>
+            <button
+              type="button"
+              onclick="quickAddCombo()"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-crispy hover:bg-crispyDark text-charcoal font-bold text-xs transition-colors"
+            >
+              + Add Ksh 260 Owner Combo
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (checkoutOptions) checkoutOptions.classList.remove('hidden');
+
+      itemsContainer.innerHTML = entries.map((item) => `
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-white border border-neutral-200 shadow-sm">
+          <div class="min-w-0 flex-1">
+            <h4 class="font-display font-bold text-sm text-charcoal truncate">${item.name}</h4>
+            <p class="text-xs text-neutral-500 mt-0.5">${formatKsh(item.price)} each · <strong class="text-charcoal">${formatKsh(item.price * item.qty)}</strong></p>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onclick="updateItemQty('${item.id}', -1)"
+              aria-label="Decrease ${item.name}"
+              class="w-8 h-8 rounded-lg bg-warmwhite hover:bg-neutral-200 border border-neutral-300 font-black text-sm flex items-center justify-center"
+            >−</button>
+            <span class="w-6 text-center font-bold text-sm">${item.qty}</span>
+            <button
+              type="button"
+              onclick="updateItemQty('${item.id}', 1)"
+              aria-label="Increase ${item.name}"
+              class="w-8 h-8 rounded-lg bg-crispy hover:bg-crispyDark text-charcoal font-black text-sm flex items-center justify-center"
+            >+</button>
+            <button
+              type="button"
+              onclick="removeItemFromCart('${item.id}')"
+              aria-label="Remove ${item.name}"
+              class="ml-1 p-1.5 text-neutral-400 hover:text-masala transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      updateFulfillmentUI();
+    }
+
+    // ==================== FULFILLMENT TABS & WHATSAPP CHECKOUT ====================
+    function setFulfillmentMode(mode) {
+      fulfillmentMode = mode;
+      updateFulfillmentUI();
+    }
+
+    function updateFulfillmentUI() {
+      const buttons = document.querySelectorAll('.fulfillment-btn');
+      const noteLabel = document.getElementById('customer-note-label');
+      const noteInput = document.getElementById('customer-note');
+
+      buttons.forEach((btn) => {
+        const isSelected = btn.dataset.mode === fulfillmentMode;
+        if (isSelected) {
+          btn.className = 'fulfillment-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition-all bg-charcoal text-crispy border-charcoal shadow-sm';
+        } else {
+          btn.className = 'fulfillment-btn px-2 py-2.5 rounded-xl text-xs font-bold border transition-all bg-white text-neutral-600 border-neutral-300 hover:border-crispy';
+        }
+      });
+
+      if (noteLabel && noteInput) {
+        if (fulfillmentMode === 'No-Contact Delivery') {
+          noteLabel.textContent = 'Ruaka Drop-off Location / Note (optional)';
+          noteInput.placeholder = 'e.g. Joyland Apartments, Gate B — extra garlic sauce!';
+        } else if (fulfillmentMode === 'Drive-Through') {
+          noteLabel.textContent = 'Car Details / Arrival ETA (optional)';
+          noteInput.placeholder = 'e.g. White Demio arriving at Total Ruaka in 10 mins';
+        } else {
+          noteLabel.textContent = 'Dine-In Note (optional)';
+          noteInput.placeholder = 'e.g. Arriving in 15 mins, extra chili on the side';
+        }
+      }
+    }
+
+    /**
+     * Generates a cleanly formatted WhatsApp checkout URL and opens it.
+     */
+    function checkoutViaWhatsApp() {
+      const { entries, subtotal } = getCartSummary();
+      if (entries.length === 0) return;
+
+      const customerName = (document.getElementById('customer-name')?.value || '').trim();
+      const customerNote = (document.getElementById('customer-note')?.value || '').trim();
+
+      const lines = [
+        `Hello *Munchies O'clock fries*! 🍟🍗`,
+        `I'd like to place an order:`,
+        ``,
+        ...entries.map((item) => `• ${item.qty}x ${item.name} — ${formatKsh(item.price * item.qty)}`),
+        ``,
+        `*Total: ${formatKsh(subtotal)}*`,
+        `*Order Type:* ${fulfillmentMode}`
+      ];
+
+      if (customerName) lines.push(`*Name:* ${customerName}`);
+      if (customerNote) lines.push(`*Location / Note:* ${customerNote}`);
+
+      const encodedText = encodeURIComponent(lines.join('\n'));
+      const whatsappUrl = `https://wa.me/254718495077?text=${encodedText}`;
+
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      showToast('Opening WhatsApp with your order...');
+    }
+
+    // ==================== CART DRAWER OPEN / CLOSE ====================
+    function openCartDrawer() {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      if (!overlay || !drawer) return;
+
+      overlay.classList.remove('hidden');
+      overlay.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('overflow-hidden');
+
+      requestAnimationFrame(() => {
+        drawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCartDrawer() {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      if (!overlay || !drawer) return;
+
+      drawer.classList.add('translate-x-full');
+      document.body.classList.remove('overflow-hidden');
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        overlay.setAttribute('aria-hidden', 'true');
+      }, 280);
+    }
+
+    // ==================== COPY PLUS CODE (iFrame-safe) ====================
+    function copyPlusCode() {
+      const textToCopy = 'QQX6+R6 Ruaka';
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = textToCopy;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast('Copied Plus Code: QQX6+R6 Ruaka');
+      } catch (err) {
+        showToast('Plus Code: QQX6+R6 Ruaka', 'info');
+      }
+    }
+
+    // ==================== POPULAR TIMES BAR CHART ====================
+    function renderPopularTimes(day = 'Mon') {
+      const container = document.getElementById('popular-times-bars');
+      const caption = document.getElementById('popular-times-caption');
+      if (!container) return;
+
+      const values = POPULAR_TIMES[day] || POPULAR_TIMES.Mon;
+      const hours = ['6 AM', '8 AM', '10 AM', '12 PM', '2 PM', '4 PM', '6 PM', '8 PM', '10 PM'];
+
+      container.innerHTML = values.map((pct, idx) => {
+        const isPeak = pct >= 80;
+        const barColor = isPeak ? 'bg-masala hover:bg-masalaDark' : 'bg-crispy hover:bg-crispyDark';
+        const levelText = pct >= 80 ? 'Usually very busy' : pct >= 55 ? 'Moderately busy' : 'Quick service';
+
+        return `
+          <div class="group relative flex flex-col items-center justify-end h-full">
+            <div
+              class="w-full rounded-t-lg transition-all duration-500 cursor-pointer ${barColor}"
+              style="height: ${pct}%"
+              title="${hours[idx]}: ${levelText}"
+            ></div>
+            <div class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-9 left-1/2 -translate-x-1/2 bg-charcoal text-warmwhite text-[10px] font-bold px-2 py-1 rounded-lg whitespace-nowrap shadow-lg z-10">
+              ${hours[idx]} · ${levelText}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (caption) {
+        caption.textContent = day === 'Fri' || day === 'Sat'
+          ? 'Weekend rush: Peak munchies from 6 PM – 9 PM'
+          : 'Peak rush: Lunch (12–2 PM) & Evening (6–9 PM)';
+      }
+    }
+
+    // ==================== INITIALIZATION & EVENT LISTENERS ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Render initial UI
+      renderCategoryTabs();
+      renderMenu();
+      renderCart();
+      renderPopularTimes('Mon');
+
+      // Cart Drawer Buttons
+      document.getElementById('open-cart-btn')?.addEventListener('click', openCartDrawer);
+      document.getElementById('close-cart-btn')?.addEventListener('click', closeCartDrawer);
+      document.getElementById('cart-backdrop')?.addEventListener('click', closeCartDrawer);
+
+      // Fulfillment Mode Tabs
+      document.querySelectorAll('.fulfillment-btn').forEach((btn) => {
+        btn.addEventListener('click', () => setFulfillmentMode(btn.dataset.mode));
+      });
+
+      // Popular Times Day Dropdown
+      document.getElementById('popular-day-select')?.addEventListener('change', (e) => {
+        renderPopularTimes(e.target.value);
+      });
+
+      // Mobile Navigation Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Close Drawer on Escape Key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeCartDrawer();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
